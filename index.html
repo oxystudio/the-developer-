@@ -929,12 +929,54 @@
             <div class="card-panel p-5 md:p-6 space-y-4">
               <div>
                 <h3 class="text-xs font-medium" style="color: var(--text-muted);">Anything AI</h3>
-                <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);" data-ru="Для работы с кодом подключите Gemini: ИИ будет видеть проект, помнить диалог и сам вносить изменения в файлы. Встроенный бесплатный ИИ слабее и бывает недоступен." data-en="For code work connect Gemini: the AI sees the project, remembers the conversation and edits files itself. The free built-in AI is weaker and sometimes unavailable.">Для работы с кодом подключите Gemini.</p>
+                <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);" data-ru="Выберите, чем думает ИИ. Свой шлюз объединяет несколько бесплатных сервисов и почти не упирается в лимиты. OpenRouter даёт бесплатные открытые модели, но всего 50 запросов в сутки. Режим без ключа: один запрос раз в 30 секунд." data-en="Choose what powers the AI. The own gateway pools several free services and rarely hits limits. OpenRouter gives free open models but only 50 requests a day. The no-key mode: one request per 30 seconds.">Выберите, чем думает ИИ.</p>
               </div>
-              <div class="flex gap-2">
-                <button onclick="setAiProvider('builtin')" id="aiProvBuiltin" class="flex-1 py-2 px-3 text-xs transition" data-ru="Встроенный" data-en="Built-in">Встроенный</button>
-                <button onclick="setAiProvider('gemini')" id="aiProvGemini" class="flex-1 py-2 px-3 text-xs transition">Gemini</button>
-                <button onclick="setAiProvider('custom')" id="aiProvCustom" class="flex-1 py-2 px-3 text-xs transition" data-ru="Свой API" data-en="Custom API">Свой API</button>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button onclick="setAiProvider('gateway')" id="aiProvGateway" class="px-3 py-2 text-xs transition" data-ru="Свой шлюз" data-en="Own gateway">Свой шлюз</button>
+                <button onclick="setAiProvider('openrouter')" id="aiProvOpenrouter" class="px-3 py-2 text-xs transition">OpenRouter</button>
+                <button onclick="setAiProvider('gemini')" id="aiProvGemini" class="px-3 py-2 text-xs transition">Gemini</button>
+                <button onclick="setAiProvider('custom')" id="aiProvCustom" class="px-3 py-2 text-xs transition" data-ru="Свой API" data-en="Custom API">Свой API</button>
+                <button onclick="setAiProvider('builtin')" id="aiProvBuiltin" class="px-3 py-2 text-xs transition" data-ru="Без ключа" data-en="No key">Без ключа</button>
+              </div>
+
+              <div id="gatewayFields" class="hidden space-y-3 pt-1">
+                <p class="text-xs leading-relaxed" style="color: var(--text-muted);" data-ru="Свой бесплатный шлюз: маленькая программа на Cloudflare Workers, которая сама перебирает бесплатные сервисы (GLM, Mistral, OpenRouter, Gemini, Groq) и отвечает первым доступным. Когда лимит одного кончается, отвечает следующий. Ключи лежат только в Cloudflare. Готовый файл worker.js и инструкция внутри него, настройка один раз около 10 минут." data-en="Your own free gateway: a small Cloudflare Worker that tries free services (GLM, Mistral, OpenRouter, Gemini, Groq) one after another and returns the first available answer. When one hits its limit the next one answers. Keys live only in Cloudflare. The ready file worker.js has the instructions inside; one-time setup about 10 minutes.">Свой бесплатный шлюз.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="text-[11px] block mb-1" style="color: var(--text-muted);" data-ru="Адрес шлюза" data-en="Gateway address">Адрес шлюза</label>
+                    <input id="gwUrl" type="text" autocomplete="off" class="w-full px-3 py-2 text-xs field-input" placeholder="https://name.account.workers.dev" />
+                  </div>
+                  <div>
+                    <label class="text-[11px] block mb-1" style="color: var(--text-muted);" data-ru="Код доступа (ACCESS_CODE)" data-en="Access code (ACCESS_CODE)">Код доступа (ACCESS_CODE)</label>
+                    <input id="gwToken" type="password" autocomplete="off" class="w-full px-3 py-2 text-xs field-input" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="saveGatewaySettings()" class="px-4 py-2 text-xs btn-accent" data-i18n="saveBtn">Сохранить</button>
+                  <button onclick="testAiConnection()" class="px-4 py-2 text-xs btn-ghost" data-ru="Проверить связь" data-en="Test connection">Проверить связь</button>
+                  <span class="text-xs ai-test-out" style="color: var(--text-muted);"></span>
+                </div>
+              </div>
+
+              <div id="openrouterFields" class="hidden space-y-3 pt-1">
+                <p class="text-xs leading-relaxed" style="color: var(--text-muted);" data-ru="Бесплатные открытые модели (Qwen, GLM, Nemotron и другие). Ключ создаётся бесплатно на openrouter.ai/keys, карта не нужна. Лимит без пополнения: 50 запросов в сутки (1000 после разового пополнения на $10). Модель openrouter/free сама выбирает доступную бесплатную. Бесплатные модели могут сохранять запросы." data-en="Free open models (Qwen, GLM, Nemotron and more). Create a key for free at openrouter.ai/keys, no card needed. Limit without top-up: 50 requests per day (1000 after a one-time $10 top-up). The model openrouter/free picks an available free one. Free models may log requests.">Бесплатные открытые модели через OpenRouter.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="text-[11px] block mb-1" style="color: var(--text-muted);">API key</label>
+                    <input id="orKey" type="password" autocomplete="off" class="w-full px-3 py-2 text-xs field-input" placeholder="sk-or-..." />
+                  </div>
+                  <div>
+                    <label class="text-[11px] block mb-1" style="color: var(--text-muted);" data-ru="Модель" data-en="Model">Модель</label>
+                    <input id="orModel" type="text" list="orModels" class="w-full px-3 py-2 text-xs field-input" value="openrouter/free" />
+                    <datalist id="orModels"><option value="openrouter/free"></option></datalist>
+                  </div>
+                </div>
+                <p class="text-[11px]" style="color: var(--text-subtle);" data-ru="Можно вписать точный ID модели с пометкой :free со страницы openrouter.ai/models?q=free, например Qwen или GLM." data-en="You can enter an exact model ID ending in :free from openrouter.ai/models?q=free, for example a Qwen or GLM model.">Можно вписать точный ID модели.</p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="saveOpenRouterSettings()" class="px-4 py-2 text-xs btn-accent" data-i18n="saveBtn">Сохранить</button>
+                  <button onclick="testAiConnection()" class="px-4 py-2 text-xs btn-ghost" data-ru="Проверить связь" data-en="Test connection">Проверить связь</button>
+                  <span id="aiTestResult" class="text-xs" style="color: var(--text-muted);"></span>
+                </div>
               </div>
 
               <div id="geminiFields" class="hidden space-y-3 pt-1">
@@ -958,9 +1000,14 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <button onclick="saveGeminiSettings()" class="px-4 py-2 text-xs btn-accent" data-i18n="saveBtn">Сохранить</button>
                   <button onclick="testAiConnection()" class="px-4 py-2 text-xs btn-ghost" data-ru="Проверить связь" data-en="Test connection">Проверить связь</button>
-                  <span id="aiTestResult" class="text-xs" style="color: var(--text-muted);"></span>
+                  <span class="text-xs ai-test-out" style="color: var(--text-muted);"></span>
                 </div>
               </div>
+
+              <label class="flex items-start gap-2.5 text-xs cursor-pointer pt-1" style="color: var(--text-muted);">
+                <input id="syncKeysChk" type="checkbox" class="mt-0.5" onchange="toggleSyncKeys(this)" />
+                <span data-ru="Хранить ключи в моём аккаунте, чтобы вводить их один раз на всех устройствах. Они лежат в вашей закрытой части облака, поэтому правила Firestore должны быть настроены." data-en="Keep keys in my account so I enter them once for all devices. They are stored in your private cloud area, so Firestore rules must be set up.">Хранить ключи в моём аккаунте.</span>
+              </label>
 
               <div id="customAiFields" class="hidden space-y-3 pt-1">
                 <div>
@@ -1000,9 +1047,13 @@
           </div>
 
           <div class="px-4 py-2.5 border-b space-y-2" style="border-color: var(--border-hairline);">
-            <div class="flex items-center gap-1.5">
+            <div id="sideChatRow" class="flex items-center gap-1.5">
               <select class="ai-chat-select field-input flex-1" onchange="onChatSelect(this)" aria-label="Chat"></select>
               <button onclick="newAiChat()" class="p-2 btn-ghost" data-ru="Новый чат" data-en="New chat" data-tr-attr="title" title="Новый чат"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <div id="sideScopeLabel" class="hidden items-center justify-between gap-2">
+              <span id="sideScopeName" class="text-xs font-medium truncate"></span>
+              <button onclick="clearAiHistory()" class="p-1.5 btn-subtle shrink-0" data-ru="Очистить чат файла" data-en="Clear file chat" data-tr-attr="title" title="Очистить чат файла"><i data-lucide="eraser" class="w-3.5 h-3.5"></i></button>
             </div>
             <div id="aiQuickChips" class="flex flex-wrap gap-1.5"></div>
           </div>
@@ -1558,7 +1609,10 @@ document.body.appendChild(node);`
       fsViewport: 'full',
       imgZoom: 1,
       aiSideOpen: false,
-      aiProvider: 'builtin',
+      aiProvider: 'openrouter',
+      openrouter: { key: '', model: 'openrouter/free' },
+      syncKeys: false,
+      gateway: { url: '', token: '' },
       customAi: {
         url: 'https://openrouter.ai/api/v1/chat/completions',
         model: 'qwen/qwen-2.5-72b-instruct:free',
@@ -1591,16 +1645,40 @@ document.body.appendChild(node);`
     function newChatObj(title) {
       return { id: 'chat-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title: title || '', createdAt: Date.now(), updatedAt: Date.now(), messages: [], fileIds: [] };
     }
-    function activeChat() {
-      let c = state.chats.find(x => x.id === state.activeChatId);
-      if (!c) {
-        c = [...state.chats].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
-        if (!c) { c = newChatObj(''); state.chats.push(c); }
-        state.activeChatId = c.id;
-      }
+    function normChat(c) {
       if (!Array.isArray(c.messages)) c.messages = [];
       if (!Array.isArray(c.fileIds)) c.fileIds = [];
       return c;
+    }
+    // general chats: AI screen, board, notes (they see the whole workspace)
+    function generalChat() {
+      let c = state.chats.find(x => x.id === state.activeChatId && !x.scopeFileId);
+      if (!c) {
+        c = state.chats.filter(x => !x.scopeFileId).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+        if (!c) { c = newChatObj(''); state.chats.push(c); }
+        state.activeChatId = c.id;
+      }
+      return normChat(c);
+    }
+    // file chat: exactly one chat per file, the AI sees only that file
+    function fileChat(fileId) {
+      let c = state.chats.find(x => x.scopeFileId === fileId);
+      if (!c) {
+        const f = state.files.find(x => x.id === fileId);
+        c = newChatObj(f ? f.name : '');
+        c.scopeFileId = fileId;
+        state.chats.push(c);
+      }
+      return normChat(c);
+    }
+    function activeChat() {
+      if (state.currentScreen === 'viewer' && state.viewerFileId && state.files.some(f => f.id === state.viewerFileId)) {
+        return fileChat(state.viewerFileId);
+      }
+      return generalChat();
+    }
+    function scopeFile(chat) {
+      return chat && chat.scopeFileId ? (state.files.find(f => f.id === chat.scopeFileId) || null) : null;
     }
 
     // ==================== LOCAL STORAGE & INDEXEDDB ====================
@@ -1725,8 +1803,9 @@ document.body.appendChild(node);`
       return JSON.stringify(o);
     }
     const serNote = (n) => JSON.stringify(n);
+    const serPrefs = () => JSON.stringify({ aiProvider: state.aiProvider, gemini: state.gemini, openrouter: state.openrouter, customAi: state.customAi, gateway: state.gateway });
     const serBoard = () => JSON.stringify({ cards: state.boardCards, ink: state.boardInk });
-    const serChat = (c) => JSON.stringify({ id: c.id, title: c.title || '', createdAt: c.createdAt, updatedAt: c.updatedAt, fileIds: c.fileIds || [], messages: c.messages });
+    const serChat = (c) => JSON.stringify({ id: c.id, title: c.title || '', createdAt: c.createdAt, updatedAt: c.updatedAt, fileIds: c.fileIds || [], scopeFileId: c.scopeFileId || null, messages: c.messages });
     const isBlobFile = (f) => typeof f.content !== 'string' && !f.dataUrl;
 
     function collectLocal() {
@@ -1735,6 +1814,7 @@ document.body.appendChild(node);`
       state.files.forEach(f => add('file', f.id, serFile(f)));
       state.notes.forEach(n => add('note', n.id, serNote(n)));
       add('board', 'main', serBoard());
+      if (state.syncKeys) add('prefs', 'ai', serPrefs());
       state.chats.forEach(c => { if (c.messages && c.messages.length) add('chat', c.id, serChat(c)); });
       return m;
     }
@@ -1743,6 +1823,7 @@ document.body.appendChild(node);`
       if (t === 'file') { const f = state.files.find(x => x.id === id); return f ? hash53(serFile(f)) : null; }
       if (t === 'note') { const n = state.notes.find(x => x.id === id); return n ? hash53(serNote(n)) : null; }
       if (t === 'board') return hash53(serBoard());
+      if (t === 'prefs') return state.syncKeys ? hash53(serPrefs()) : null;
       if (t === 'chat') { const c = state.chats.find(x => x.id === id); return c && c.messages.length ? hash53(serChat(c)) : null; }
       if (t === 'blob') { const f = state.files.find(x => x.id === id); return f ? String(f.size || 0) : null; }
       return null;
@@ -1895,6 +1976,7 @@ document.body.appendChild(node);`
       if (t === 'file') { state.files = state.files.filter(f => f.id !== id); delete state.mediaBlobUrls[id]; if (state.viewerFileId === id) state.viewerFileId = null; }
       else if (t === 'note') { state.notes = state.notes.filter(n => n.id !== id); if (!state.notes.find(n => n.id === state.activeNoteId)) state.activeNoteId = state.notes[0]?.id || null; }
       else if (t === 'chat') { state.chats = state.chats.filter(c => c.id !== id); if (state.activeChatId === id) state.activeChatId = null; }
+      else if (t === 'prefs') { state.syncKeys = false; savePrefs(); const c = document.getElementById('syncKeysChk'); if (c) c.checked = false; }
     }
 
     async function applyPayload(t, id, payload) {
@@ -1915,6 +1997,25 @@ document.body.appendChild(node);`
         const o = JSON.parse(payload);
         const i = state.chats.findIndex(c => c.id === o.id);
         if (i >= 0) state.chats[i] = o; else state.chats.push(o);
+      } else if (t === 'prefs') {
+        const o = JSON.parse(payload);
+        state.gemini = { ...state.gemini, ...(o.gemini || {}) };
+        state.openrouter = { ...state.openrouter, ...(o.openrouter || {}) };
+        state.customAi = { ...state.customAi, ...(o.customAi || {}) };
+        state.gateway = { ...state.gateway, ...(o.gateway || {}) };
+        state.syncKeys = true;
+        document.getElementById('geminiKey').value = state.gemini.key || '';
+        document.getElementById('geminiModel').value = state.gemini.model || 'gemini-3.8-flash';
+        document.getElementById('orKey').value = state.openrouter.key || '';
+        document.getElementById('orModel').value = state.openrouter.model || 'openrouter/free';
+        document.getElementById('customAiUrl').value = state.customAi.url || '';
+        document.getElementById('customAiModel').value = state.customAi.model || '';
+        document.getElementById('customAiKey').value = state.customAi.key || '';
+        document.getElementById('gwUrl').value = state.gateway.url || '';
+        document.getElementById('gwToken').value = state.gateway.token || '';
+        document.getElementById('syncKeysChk').checked = true;
+        setAiProvider(o.aiProvider || state.aiProvider, false);
+        savePrefs();
       } else if (t === 'blob') {
         const blob = dataUrlToBlob(payload);
         saveBlobToIDB(id, blob);
@@ -1978,7 +2079,8 @@ document.body.appendChild(node);`
         for (const key of Object.keys(SYNC.meta)) {
           if (present.has(key)) continue;
           const t = key.split('_')[0];
-          if (t !== 'blob') {
+          if (t === 'prefs') { state.syncKeys = false; savePrefs(); const c = document.getElementById('syncKeysChk'); if (c) c.checked = false; }
+          else if (t !== 'blob') {
             const id = (SYNC.meta[key] && SYNC.meta[key].id) || null;
             const found = [...state.files, ...state.notes, ...state.chats].find(x => entKey(t, x.id) === key);
             if (found) removeLocal(t, found.id);
@@ -2031,7 +2133,19 @@ document.body.appendChild(node);`
         document.getElementById('geminiKey').value = state.gemini.key || '';
         document.getElementById('geminiModel').value = state.gemini.model || 'gemini-3.8-flash';
       }
-      if (prefs.aiProvider) setAiProvider(prefs.aiProvider, false);
+      if (prefs.openrouter) {
+        state.openrouter = { ...state.openrouter, ...prefs.openrouter };
+        document.getElementById('orKey').value = state.openrouter.key || '';
+        document.getElementById('orModel').value = state.openrouter.model || 'openrouter/free';
+      }
+      if (prefs.gateway) {
+        state.gateway = { ...state.gateway, ...prefs.gateway };
+        document.getElementById('gwUrl').value = state.gateway.url || '';
+        document.getElementById('gwToken').value = state.gateway.token || '';
+      }
+      state.syncKeys = !!prefs.syncKeys;
+      document.getElementById('syncKeysChk').checked = state.syncKeys;
+      if (prefs.aiProvider) setAiProvider((prefs.aiProvider === 'builtin' && !prefs.v3) ? 'openrouter' : prefs.aiProvider, false);
 
       try {
         const res = await getRedirectResult(auth);
@@ -2075,6 +2189,7 @@ document.body.appendChild(node);`
 
     async function deleteRecord(colName, id) {
       state[colName] = state[colName].filter(x => x.id !== id);
+      if (colName === 'files') state.chats = state.chats.filter(c => c.scopeFileId !== id);
       saveLocalWorkspace();
       debouncedCloudPush();
     }
@@ -2203,9 +2318,13 @@ document.body.appendChild(node);`
       lsSet('anything_prefs_v2', {
         theme: state.theme,
         lang: state.lang,
+        v3: true,
         aiProvider: state.aiProvider,
         customAi: state.customAi,
-        gemini: state.gemini
+        gemini: state.gemini,
+        openrouter: state.openrouter,
+        gateway: state.gateway,
+        syncKeys: state.syncKeys
       });
     }
 
@@ -3478,11 +3597,22 @@ document.body.appendChild(node);`
     function chatTitle(c) { return c.title || tr('Новый чат', 'New chat'); }
 
     function renderChatSelects() {
-      const cur = activeChat().id;
-      const list = [...state.chats].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-      const opts = list.map(c => `<option value="${c.id}" ${c.id === cur ? 'selected' : ''}>${escapeHtml(chatTitle(c))}</option>`).join('')
+      const cur = activeChat();
+      const scoped = !!cur.scopeFileId;
+      const general = state.chats.filter(c => !c.scopeFileId).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      const selId = scoped ? state.activeChatId : cur.id;
+      const opts = general.map(c => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''}>${escapeHtml(chatTitle(c))}</option>`).join('')
         + `<option value="__new">+ ${tr('Новый чат', 'New chat')}</option>`;
       document.querySelectorAll('.ai-chat-select').forEach(sel => { sel.innerHTML = opts; });
+      const row = document.getElementById('sideChatRow');
+      const lab = document.getElementById('sideScopeLabel');
+      if (row) row.classList.toggle('hidden', scoped);
+      if (lab) {
+        lab.classList.toggle('hidden', !scoped);
+        lab.classList.toggle('flex', scoped);
+        const f = scopeFile(cur);
+        document.getElementById('sideScopeName').textContent = tr('Чат файла · ', 'File chat · ') + (f ? f.name : '');
+      }
     }
 
     window.onChatSelect = function (sel) {
@@ -3571,7 +3701,26 @@ document.body.appendChild(node);`
       return out.join('\n');
     }
 
-    function buildSystemPrompt(userText) {
+    function buildFileModePrompt(f) {
+      const lang = state.lang === 'ru' ? 'Russian' : 'English';
+      if (!f) return `The file this chat belongs to no longer exists. Tell the user to reopen a file. Reply language: ${lang}.`;
+      const isText = typeof f.content === 'string';
+      const rules = `You are Anything AI inside the code editor of the "Anything" workspace. You work on exactly ONE file: "${f.name}". You cannot see or change any other file, note or board, and you must never ask which file to edit: it is always "${f.name}".
+
+HOW TO ACT
+- You receive the whole conversation about this file; use it and keep earlier decisions unless the user changes them.
+- When the user asks for any change, make it: output the COMPLETE updated file as <file name="${f.name}">...full contents...</file> (always exactly this name). For a small edit you may use <patch name="${f.name}"><find>exact existing text</find><replace>new text</replace></patch>; the find text must occur exactly once in the file.
+- NEVER put code in the chat text outside these tags. The chat text is a short human message of 1 to 4 sentences: what you changed and what to check. Plain text, no markdown headings, no emojis.
+- If the request is ambiguous, ask ONE short question and change nothing.
+- Keep everything the user did not ask to change.
+- Design of anything you write: strict minimalism, warm off-white background, one restrained accent colour, one display typeface and one text typeface, generous whitespace, 4/8 px spacing grid, thin 1px borders, mobile-first fluid typography with clamp(), semantic HTML, accessible contrast. No emojis, no purple-blue gradients, no glass cards, no stock marketing phrases, no lorem ipsum.
+Reply language: ${lang}.`;
+      if (!isText) return rules + `\n\nThis file is binary (image, PDF, audio or video): you cannot edit it, you can only discuss it.`;
+      return rules + `\n\n=== FILE ${f.name} (CURRENT CONTENT, shown live in the editor) ===\n${f.content.slice(0, 150000)}\n=== END FILE ===`;
+    }
+
+    function buildSystemPrompt(userText, chat) {
+      if (chat && chat.scopeFileId) return buildFileModePrompt(scopeFile(chat));
       const lang = state.lang === 'ru' ? 'Russian' : 'English';
       const rules = `You are Anything AI, the assistant built into the "Anything" workspace: files with a live HTML/CSS/JS editor and preview, notes, and a free-form project board. You can read the workspace snapshot below and you change the workspace directly by emitting action tags. The user sees your changes immediately.
 
@@ -3649,7 +3798,13 @@ Reply language: ${lang}.`;
           method: 'POST', headers, signal: ctrl.signal,
           body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, ...mergeRoles(history).map(m => ({ role: m.role, content: m.text }))] })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          let detail = '';
+          try { const j = await res.json(); detail = (j && j.error && (j.error.message || j.error)) || ''; } catch {}
+          const hint = res.status === 429 ? tr(' (лимит бесплатных запросов исчерпан, подождите или попробуйте позже)', ' (free request limit reached, wait or try later)')
+            : (res.status === 401 || res.status === 403 ? tr(' (проверьте ключ)', ' (check the key)') : '');
+          throw new Error(`HTTP ${res.status}${detail ? ': ' + String(detail).slice(0, 160) : ''}${hint}`);
+        }
         const data = await res.json();
         const ch = data && data.choices && data.choices[0];
         const text = ch && ch.message && ch.message.content;
@@ -3659,28 +3814,35 @@ Reply language: ${lang}.`;
     }
 
     async function callPollinations(system, history) {
-      const sys = system.length > 28000 ? system.slice(0, 28000) + '\n[snapshot truncated]' : system;
-      let lastErr = null;
-      for (const model of ['openai', 'mistral', 'qwen']) {
-        try {
-          const ctrl = new AbortController();
-          const tid = setTimeout(() => ctrl.abort(), 60000);
-          const res = await fetch('https://text.pollinations.ai/', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-            body: JSON.stringify({ model, messages: [{ role: 'system', content: sys }, ...mergeRoles(history).map(m => ({ role: m.role, content: m.text }))] })
-          });
-          clearTimeout(tid);
-          if (res.ok) {
-            const text = (await res.text()).trim();
-            if (text && !text.startsWith('<!DOCTYPE') && !text.includes('502 Bad Gateway')) return { text, truncated: false };
-          }
-        } catch (e) { lastErr = e; }
-      }
-      throw new Error(tr('бесплатный встроенный ИИ сейчас недоступен. Подключите Gemini в настройках', 'the free built-in AI is unavailable. Connect Gemini in Settings') + (lastErr ? ` (${lastErr.message})` : ''));
+      if (system.length > 24000) throw new Error(tr('слишком много контекста для режима без ключа (большой файл). Подключите шлюз или ключ', 'too much context for the no-key mode (large file). Connect a gateway or a key'));
+      const msgs = [{ role: 'system', content: system }, ...mergeRoles(history).map(m => ({ role: m.role, content: m.text }))];
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 60000);
+      try {
+        const res = await fetch('https://text.pollinations.ai/openai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal, body: JSON.stringify({ model: 'openai', messages: msgs }) });
+        if (res.status === 402 || res.status === 429) {
+          const wait = res.headers.get('Retry-After');
+          throw new Error(tr(`режим без ключа даёт один запрос раз в 30 секунд${wait ? ` (подождите ${wait} с)` : ''}. Для нормальной работы подключите шлюз или ключ`, `the no-key mode allows one request per 30 seconds${wait ? ` (wait ${wait} s)` : ''}. Connect a gateway or a key for real use`));
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const raw = (await res.text()).trim();
+        let j = null; try { j = JSON.parse(raw); } catch {}
+        const text = j && j.choices ? ((j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '') : raw;
+        if (!text || /^<!DOCTYPE/i.test(text)) throw new Error(tr('пустой ответ', 'empty reply'));
+        return { text, truncated: false };
+      } finally { clearTimeout(tid); }
     }
 
     async function callAiModel(system, history) {
       if (state.aiProvider === 'gemini') return callGemini(system, history);
+      if (state.aiProvider === 'gateway') {
+        if (!state.gateway.url) throw new Error(tr('не указан адрес шлюза (Настройки → Anything AI → Свой шлюз)', 'gateway address is missing (Settings → Anything AI → Own gateway)'));
+        return callOpenAiCompat(state.gateway.url.trim(), state.gateway.token, 'auto', system, history, 170000);
+      }
+      if (state.aiProvider === 'openrouter') {
+        if (!state.openrouter.key) throw new Error(tr('не указан ключ OpenRouter', 'OpenRouter key is missing'));
+        return callOpenAiCompat('https://openrouter.ai/api/v1/chat/completions', state.openrouter.key, (state.openrouter.model || 'openrouter/free').trim(), system, history, 150000);
+      }
       if (state.aiProvider === 'custom' && state.customAi.url) return callOpenAiCompat(state.customAi.url, state.customAi.key, state.customAi.model || 'qwen/qwen-2.5-72b-instruct:free', system, history);
       return callPollinations(system, history);
     }
@@ -3694,7 +3856,7 @@ Reply language: ${lang}.`;
     }
 
     function parseAiReply(raw) {
-      let text = String(raw || '');
+      let text = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<think>[\s\S]*$/i, '');
       const actions = [];
       text = text.replace(/<file\s+name\s*=\s*["']([^"']+)["']\s*>([\s\S]*?)<\/file>/gi, (m, name, body) => { actions.push({ type: 'file', name: name.trim(), content: cleanBody(body) }); return ''; });
       text = text.replace(/<patch\s+name\s*=\s*["']([^"']+)["']\s*>\s*<find>([\s\S]*?)<\/find>\s*<replace>([\s\S]*?)<\/replace>\s*<\/patch>/gi, (m, name, f, r) => { actions.push({ type: 'patch', name: name.trim(), find: cleanBody(f, true), replace: cleanBody(r, true) }); return ''; });
@@ -3722,7 +3884,14 @@ Reply language: ${lang}.`;
       if (!chat.fileIds.includes(id)) chat.fileIds.push(id);
     }
 
-    async function aiWriteFile(a, chat) {
+    async function aiWriteFile(a, chat, forced) {
+      if (forced) {
+        if (typeof forced.content !== 'string') throw new Error(tr(`«${forced.name}» не текстовый файл`, `"${forced.name}" is not a text file`));
+        const key = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+        AI_UNDO.set(key, { kind: 'file', id: forced.id, created: false, prev: forced.content });
+        await saveRecord('files', forced.id, { content: a.content, size: a.content.length, updatedAt: Date.now() });
+        return { kind: 'file', id: forced.id, name: forced.name, created: false, undoKey: key };
+      }
       let name = cleanFileName(a.name);
       const open = state.currentScreen === 'viewer' ? state.files.find(f => f.id === state.viewerFileId) : null;
       let existing = null;
@@ -3749,10 +3918,10 @@ Reply language: ${lang}.`;
       return { kind: 'file', id, name, created: true, undoKey };
     }
 
-    async function aiPatchFile(a, chat) {
+    async function aiPatchFile(a, chat, forced) {
       const open = state.currentScreen === 'viewer' ? state.files.find(f => f.id === state.viewerFileId) : null;
       const name = cleanFileName(a.name);
-      const f = state.files.find(x => x.name.toLowerCase() === name.toLowerCase()) || open;
+      const f = forced || state.files.find(x => x.name.toLowerCase() === name.toLowerCase()) || open;
       if (!f || typeof f.content !== 'string') return { error: tr(`Файл «${name}» не найден для правки`, `File "${name}" not found for the edit`) };
       const parts = f.content.split(a.find);
       if (parts.length < 2) return { error: tr(`В «${f.name}» не найден фрагмент для замены`, `Text to replace was not found in "${f.name}"`) };
@@ -3767,9 +3936,14 @@ Reply language: ${lang}.`;
 
     async function applyAiActions(actions, chat) {
       const applied = [], problems = [];
+      const forced = chat && chat.scopeFileId ? scopeFile(chat) : null;
+      const inFileMode = !!(chat && chat.scopeFileId);
       for (const a of actions) {
         try {
-          if (a.type === 'broken') problems.push(tr(`Файл «${a.name}» пришёл не полностью, изменения не применены`, `File "${a.name}" arrived incomplete, nothing was applied`));
+          if (inFileMode && (a.type === 'note' || a.type === 'card')) continue;
+          if (inFileMode && a.type === 'file') applied.push(await aiWriteFile(a, chat, forced));
+          else if (inFileMode && a.type === 'patch') { const r = await aiPatchFile(a, chat, forced); if (r.error) problems.push(r.error); else applied.push(r); }
+          else if (a.type === 'broken') problems.push(tr(`Файл «${a.name}» пришёл не полностью, изменения не применены`, `File "${a.name}" arrived incomplete, nothing was applied`));
           else if (a.type === 'file') applied.push(await aiWriteFile(a, chat));
           else if (a.type === 'patch') { const r = await aiPatchFile(a, chat); if (r.error) problems.push(r.error); else applied.push(r); }
           else if (a.type === 'note') {
@@ -3829,16 +4003,20 @@ Reply language: ${lang}.`;
       const userText = inputEl.value.trim();
       if (!userText) return;
       inputEl.value = '';
-
       const chat = activeChat();
       if (!chat.title) chat.title = snippet(userText, 40);
       const now = Date.now();
       pushChatMessage(chat, { id: 'msg-' + now + '-' + Math.random().toString(36).slice(2, 5), role: 'user', text: userText, createdAt: now });
-      setAiBusy(true); renderChatSelects(); renderAiMessages(); updateHomeStats(); showTyping(true);
+      await runAiTurn(chat, userText, source);
+    };
+
+    async function runAiTurn(chat, userText, source) {
+      setAiBusy(true); state.aiBusyChatId = chat.id;
+      renderChatSelects(); renderAiMessages(); updateHomeStats();
 
       let reply = null, errMsg = null;
       try {
-        reply = await callAiModel(buildSystemPrompt(userText), buildHistory(chat));
+        reply = await callAiModel(buildSystemPrompt(userText, chat), buildHistory(chat));
       } catch (e) {
         errMsg = e && e.name === 'AbortError' ? tr('время ожидания истекло', 'request timed out') : ((e && e.message) || String(e));
       }
@@ -3858,8 +4036,45 @@ Reply language: ${lang}.`;
       }
       const t2 = Date.now() + 1;
       pushChatMessage(chat, { id: 'msg-' + t2 + '-' + Math.random().toString(36).slice(2, 5), role: 'assistant', text, applied, error: !!errMsg, createdAt: t2 });
-      setAiBusy(false); showTyping(false); renderChatSelects(); renderAiMessages(); updateHomeStats();
+      setAiBusy(false); state.aiBusyChatId = null; showTyping(false);
+      renderChatSelects(); renderAiMessages(); updateHomeStats();
       if (applied.length) refreshAfterApply(applied, source);
+    }
+
+    window.retryAiMessage = async function () {
+      if (state.aiBusy) return;
+      const chat = activeChat();
+      while (chat.messages.length && chat.messages[chat.messages.length - 1].error) chat.messages.pop();
+      const last = chat.messages[chat.messages.length - 1];
+      if (!last || last.role !== 'user') { renderAiMessages(); return; }
+      saveLocalWorkspace();
+      await runAiTurn(chat, last.text, state.currentScreen === 'ai' ? 'full' : (state.currentScreen === 'board' ? 'board' : 'side'));
+    };
+
+    function hasAiKey() {
+      const p = state.aiProvider;
+      if (p === 'gemini') return !!state.gemini.key;
+      if (p === 'openrouter') return !!state.openrouter.key;
+      if (p === 'gateway') return !!state.gateway.url;
+      if (p === 'custom') return !!state.customAi.url;
+      return false;
+    }
+
+    window.connectAiInline = function (btn) {
+      const box = btn.closest('.ai-inline');
+      const prov = box.querySelector('select').value;
+      const keyInput = box.querySelector('input[type=password]');
+      const key = (keyInput.value || '').trim();
+      if (!key) { keyInput.focus(); return; }
+      const chk = box.querySelector('input[type=checkbox]');
+      if (prov === 'gemini') { state.gemini.key = key; document.getElementById('geminiKey').value = key; }
+      else { state.openrouter.key = key; document.getElementById('orKey').value = key; }
+      if (chk && chk.checked) state.syncKeys = true;
+      document.getElementById('syncKeysChk').checked = !!state.syncKeys;
+      setAiProvider(prov, true);
+      if (state.syncKeys) debouncedCloudPush();
+      showToast(tr('ИИ подключён', 'AI connected'));
+      retryAiMessage();
     };
 
     window.undoAiApply = async function (msgId, idx) {
@@ -3886,12 +4101,21 @@ Reply language: ${lang}.`;
       showToast(tr('Изменение отменено', 'Change undone'));
     };
 
+    function aiEmptyText() {
+      const c = activeChat();
+      if (c.scopeFileId) {
+        const f = scopeFile(c);
+        return tr(`Опишите правку для «${f ? f.name : ''}». ИИ видит только этот файл, сам внесёт изменения и напишет, что проверить.`, `Describe the change for "${f ? f.name : ''}". The AI sees only this file, applies the edit itself and tells you what to check.`);
+      }
+      return tr('Опишите, что нужно сделать. Например: «сделай сайт про шахматы: как начинать партию за белых и за чёрных». ИИ видит ваши файлы, заметки и доску, сам внесёт изменения и напишет, что проверить.', 'Describe what you need, for example: "make a chess site about opening as white and as black". The AI sees your files, notes and board, applies the changes itself and tells you what to check.');
+    }
+
     function renderAiMessages() {
       const containers = [document.getElementById('fullAiMessages'), document.getElementById('sideAiMessages'), document.getElementById('boardAiMessages')];
       const msgs = activeChat().messages;
       const html = msgs.length === 0
         ? `<div class="h-full flex flex-col items-center justify-center text-center p-6" style="color: var(--text-muted);">
-             <p class="text-xs max-w-xs">${tr('Опишите, что нужно сделать. Например: «сделай сайт про шахматы: как начинать партию за белых и за чёрных». ИИ видит ваши файлы, заметки и доску, сам внесёт изменения и напишет, что проверить.', 'Describe what you need, for example: "make a chess site about opening as white and as black". The AI sees your files, notes and board, applies the changes itself and tells you what to check.')}</p>
+             <p class="text-xs max-w-xs">${aiEmptyText()}</p>
            </div>`
         : msgs.map((m) => {
             const isUser = m.role === 'user';
@@ -3907,7 +4131,18 @@ Reply language: ${lang}.`;
                   + `</span></div>`;
               }).join('') + '</div>';
             } else if (!isUser && m.error) {
-              extra = `<div class="ai-applied"><div class="ai-applied-row"><button onclick="navigateTo('settings')" class="px-2 py-0.5 text-[11px] btn-ghost">${tr('Настройки ИИ', 'AI settings')}</button></div></div>`;
+              const isLast = m === msgs[msgs.length - 1];
+              const needKey = !hasAiKey() || /401|403|ключ|key/i.test(m.text || '');
+              const signed = state.user && !state.user.isAnonymous;
+              extra = '<div class="ai-applied">'
+                + (isLast && needKey ? `<div class="ai-inline space-y-2">
+                    <div class="text-[11px]" style="color: var(--text-muted);">${tr('Бесплатный ИИ на открытых моделях (Qwen, GLM, Nemotron и др.): создайте бесплатный ключ на openrouter.ai/keys и вставьте сюда.', 'Free AI on open models (Qwen, GLM, Nemotron and more): create a free key at openrouter.ai/keys and paste it here.')}</div>
+                    <div class="flex gap-2"><select class="field-input px-2 py-2 text-xs"><option value="openrouter">OpenRouter</option><option value="gemini">Gemini</option></select><input type="password" autocomplete="off" placeholder="sk-or-... / AIza..." class="field-input flex-1 px-3 py-2 text-xs min-w-0" /><button onclick="connectAiInline(this)" class="btn-accent px-3 py-2 text-xs shrink-0">${tr('Подключить', 'Connect')}</button></div>
+                    ${signed ? `<label class="flex items-center gap-2 text-[11px]" style="color: var(--text-muted);"><input type="checkbox" checked /> ${tr('Запомнить на всех моих устройствах', 'Remember on all my devices')}</label>` : ''}
+                  </div>` : '')
+                + '<div class="ai-applied-row">'
+                + (isLast ? `<button onclick="retryAiMessage()" class="px-2 py-0.5 text-[11px] btn-ghost">${tr('Повторить', 'Retry')}</button>` : '')
+                + `<button onclick="navigateTo('settings')" class="px-2 py-0.5 text-[11px] btn-subtle">${tr('Настройки ИИ', 'AI settings')}</button></div></div>`;
             } else if (!isUser) {
               extra = `<div class="ai-applied"><div class="ai-applied-row"><span class="ai-applied-act" style="margin-left:0">`
                 + `<button onclick="insertAiToNote(${msgs.indexOf(m)})" class="px-2 py-0.5 text-[11px] btn-subtle">${i18n[state.lang].insertNoteBtn}</button>`
@@ -3930,7 +4165,7 @@ Reply language: ${lang}.`;
         c.innerHTML = html;
         c.scrollTop = c.scrollHeight;
       });
-      if (state.aiBusy) showTyping(true);
+      if (state.aiBusy && state.aiBusyChatId === activeChat().id) showTyping(true);
     }
 
     function formatAiText(text) {
@@ -4052,16 +4287,47 @@ Reply language: ${lang}.`;
 
     window.setAiProvider = function(prov, persist = true) {
       state.aiProvider = prov;
+      document.getElementById('gatewayFields').classList.toggle('hidden', prov !== 'gateway');
+      document.getElementById('openrouterFields').classList.toggle('hidden', prov !== 'openrouter');
       document.getElementById('geminiFields').classList.toggle('hidden', prov !== 'gemini');
       document.getElementById('customAiFields').classList.toggle('hidden', prov !== 'custom');
-      [['aiProvBuiltin', 'builtin'], ['aiProvGemini', 'gemini'], ['aiProvCustom', 'custom']].forEach(([id, p]) => {
+      [['aiProvGateway', 'gateway'], ['aiProvBuiltin', 'builtin'], ['aiProvOpenrouter', 'openrouter'], ['aiProvGemini', 'gemini'], ['aiProvCustom', 'custom']].forEach(([id, p]) => {
         const b = document.getElementById(id);
-        if (b) b.className = `flex-1 py-2 px-3 text-xs transition ${prov === p ? 'btn-accent' : 'btn-ghost'}`;
+        if (b) b.className = `px-3 py-2 text-xs transition ${prov === p ? 'btn-accent' : 'btn-ghost'}`;
       });
-      document.getElementById('aiEngineLabel').textContent = prov === 'builtin'
-        ? 'Free Open Gateway'
-        : (prov === 'gemini' ? (state.gemini.model || 'Gemini') : (state.customAi.model || 'Custom API'));
+      document.getElementById('aiEngineLabel').textContent = prov === 'builtin' ? 'No-key mode'
+        : prov === 'gateway' ? tr('Свой шлюз', 'Own gateway')
+        : prov === 'openrouter' ? 'OpenRouter · ' + (state.openrouter.model || 'openrouter/free')
+        : prov === 'gemini' ? (state.gemini.model || 'Gemini')
+        : (state.customAi.model || 'Custom API');
       if (persist) savePrefs();
+    };
+
+    window.saveGatewaySettings = function() {
+      state.gateway.url = document.getElementById('gwUrl').value.trim();
+      state.gateway.token = document.getElementById('gwToken').value.trim();
+      setAiProvider('gateway', true);
+      if (state.syncKeys) debouncedCloudPush();
+      showToast(tr('Шлюз подключён', 'Gateway connected'));
+    };
+
+    window.saveOpenRouterSettings = function() {
+      state.openrouter.key = document.getElementById('orKey').value.trim();
+      state.openrouter.model = document.getElementById('orModel').value.trim() || 'openrouter/free';
+      setAiProvider('openrouter', true);
+      if (state.syncKeys) debouncedCloudPush();
+      showToast(tr('OpenRouter подключён', 'OpenRouter connected'));
+    };
+
+    window.toggleSyncKeys = function(el) {
+      if (el.checked && (!state.user || state.user.isAnonymous)) {
+        el.checked = false;
+        showToast(tr('Сначала войдите в аккаунт (Настройки)', 'Sign in first (Settings)'));
+        return;
+      }
+      state.syncKeys = el.checked;
+      savePrefs();
+      debouncedCloudPush();
     };
 
     window.saveAiSettings = function() {
@@ -4069,6 +4335,7 @@ Reply language: ${lang}.`;
       state.customAi.model = document.getElementById('customAiModel').value.trim();
       state.customAi.key = document.getElementById('customAiKey').value.trim();
       setAiProvider('custom', true);
+      if (state.syncKeys) debouncedCloudPush();
       showToast(tr('Настройки сохранены', 'Settings saved'));
     };
 
@@ -4076,11 +4343,12 @@ Reply language: ${lang}.`;
       state.gemini.key = document.getElementById('geminiKey').value.trim();
       state.gemini.model = document.getElementById('geminiModel').value.trim() || 'gemini-3.8-flash';
       setAiProvider('gemini', true);
+      if (state.syncKeys) debouncedCloudPush();
       showToast(tr('Gemini подключён', 'Gemini connected'));
     };
 
     window.testAiConnection = async function() {
-      const out = document.getElementById('aiTestResult');
+      const out = document.querySelector('#gatewayFields:not(.hidden) .ai-test-out') || document.querySelector('#openrouterFields:not(.hidden) #aiTestResult') || document.querySelector('#geminiFields:not(.hidden) .ai-test-out') || document.getElementById('aiTestResult');
       out.textContent = tr('Проверяю…', 'Testing…');
       try {
         const r = await callAiModel('Reply with the single word OK.', [{ role: 'user', text: 'ping' }]);
@@ -4181,7 +4449,9 @@ Reply language: ${lang}.`;
       const _nav = window.navigateTo;
       window.navigateTo = function (screenName) {
         if (screenName !== 'board' && INK.fs) inkSetFs(false);
-        return _nav.apply(this, arguments);
+        const r = _nav.apply(this, arguments);
+        renderChatSelects(); renderAiMessages();
+        return r;
       };
       const _lang = window.setLanguage;
       window.setLanguage = function () {
@@ -4198,7 +4468,7 @@ Reply language: ${lang}.`;
     openMediaDB();
     setTheme('light', false);
     setLanguage('ru', false);
-    setAiProvider('builtin', false);
+    setAiProvider('openrouter', false);
     initAuthAndSync();
     navigateTo('home');
   </script>
