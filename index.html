@@ -154,7 +154,8 @@
     }
 
     .mobile-dock {
-      background-color: rgba(20, 20, 23, 0.65);
+      position: relative;
+      background-color: rgba(20, 20, 23, 0.68);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 5px;
@@ -162,14 +163,40 @@
       align-items: center;
       gap: 2px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     html.light .mobile-dock {
-      background-color: rgba(255, 255, 255, 0.72);
+      background-color: rgba(255, 255, 255, 0.76);
+    }
+
+    .mobile-dock-thumb {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      width: 50px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      will-change: transform, width;
+      transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1), width 0.32s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.2s ease;
+    }
+
+    html.light .mobile-dock-thumb {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(229, 229, 234, 0.85));
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .mobile-dock-btn {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -184,12 +211,12 @@
       min-width: 50px;
       background: transparent;
       border: none;
-      transition: background-color 0.18s ease, color 0.18s ease;
+      transition: color 0.18s ease, transform 0.14s ease;
     }
+    .mobile-dock-btn:active { transform: scale(0.95); }
     .mobile-dock-btn.active {
-      background-color: var(--pill-active);
       color: var(--text);
-      transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      font-weight: 600;
     }
 
     .main-shell {
@@ -563,27 +590,27 @@
     </div>
 
     <nav class="flex flex-col gap-1 flex-1">
-      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+      <button class="nav-item active" data-tab="home" onclick="playGlassTapSound();switchTab('home')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span data-i18n="navHome">Главная</span>
       </button>
-      <button class="nav-item" data-tab="files" onclick="switchTab('files')">
+      <button class="nav-item" data-tab="files" onclick="playGlassTapSound();switchTab('files')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span data-i18n="navFiles">Файлы</span>
       </button>
-      <button class="nav-item" data-tab="notes" onclick="switchTab('notes')">
+      <button class="nav-item" data-tab="notes" onclick="playGlassTapSound();switchTab('notes')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
         <span data-i18n="navNotes">Заметки</span>
       </button>
-      <button class="nav-item" data-tab="board" onclick="switchTab('board')">
+      <button class="nav-item" data-tab="board" onclick="playGlassTapSound();switchTab('board')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/></svg>
         <span data-i18n="navBoard">Доска</span>
       </button>
-      <button class="nav-item" data-tab="ai" onclick="switchTab('ai')">
+      <button class="nav-item" data-tab="ai" onclick="playGlassTapSound();switchTab('ai')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
         <span data-i18n="navAi">ИИ</span>
       </button>
-      <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
+      <button class="nav-item" data-tab="profile" onclick="playGlassTapSound();switchTab('profile')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span data-i18n="navProfile">Профиль</span>
       </button>
@@ -1047,7 +1074,8 @@
 
   <!-- Mobile Floating Liquid Glass Bottom Bar (6 Tabs) -->
   <div class="mobile-dock-wrap">
-  <nav class="mobile-dock" data-glass="tabs" aria-label="Bottom Navigation">
+  <nav class="mobile-dock" aria-label="Bottom Navigation">
+    <div id="mobileDockThumb" class="mobile-dock-thumb" aria-hidden="true"></div>
     <button class="mobile-dock-btn active" data-tab="home" onclick="switchTab('home')">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <span data-i18n="navHome">Главная</span>
@@ -1536,6 +1564,7 @@
         if (dict[k]) el.textContent = dict[k];
       });
       if ($('sideLangBtn')) $('sideLangBtn').textContent = state.lang.toUpperCase();
+      requestAnimationFrame(function() { positionMobileDockThumb(currentTab); });
       if ($('langToggleBtn')) $('langToggleBtn').textContent = state.lang === 'ru' ? 'Русский' : 'English';
       updateGreeting();
     }
@@ -1692,33 +1721,50 @@
       animateTabEntrance(target);
     }
 
-    let syncingGlassTabs = false;
-    function syncLiquidGlassTabs(tab) {
-      if (syncingGlassTabs) return;
-      syncingGlassTabs = true;
-      try {
-        document.querySelectorAll('[data-glass="tabs"]').forEach(function(nav) {
-          const activeBtn = nav.querySelector('[data-tab="' + tab + '"]');
-          if (!activeBtn) return;
-          // If LiquidGlass tracks active element via aria-pressed or tabindex or class, keep it aligned
-          nav.querySelectorAll('button, [role="tab"], a').forEach(function(el) {
-            const match = el === activeBtn || (el.getAttribute && el.getAttribute('data-tab') === tab);
-            if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', match ? 'true' : 'false');
-          });
-          if (typeof nav.dispatchEvent === 'function') {
-            try { nav.dispatchEvent(new CustomEvent('glass:tab-change', { detail: { tab: tab, button: activeBtn }, bubbles: false })); } catch (e) {}
-          }
-        });
-        if (typeof LiquidGlass !== 'undefined' && LiquidGlass) {
-          ['update', 'refresh', 'sync', 'layout'].forEach(function(fnName) {
-            if (typeof LiquidGlass[fnName] === 'function') {
-              try { LiquidGlass[fnName](); } catch (e) {}
-            }
-          });
-        }
-      } finally {
-        setTimeout(function() { syncingGlassTabs = false; }, 30);
+    function positionMobileDockThumb(tab) {
+      const dock = document.querySelector('.mobile-dock');
+      const thumb = $('mobileDockThumb');
+      if (!dock || !thumb) return;
+      const btn = dock.querySelector('.mobile-dock-btn[data-tab="' + tab + '"]');
+      if (!btn || btn.offsetWidth === 0) {
+        thumb.style.opacity = '0';
+        return;
       }
+      const left = btn.offsetLeft;
+      const width = btn.offsetWidth;
+      thumb.style.width = width + 'px';
+      thumb.style.transform = 'translate3d(' + (left - 5) + 'px, 0, 0)';
+      thumb.style.opacity = '1';
+    }
+
+    function playGlassTapSound() {
+      const vol = typeof state.glassSound === 'number' ? state.glassSound : 0.6;
+      if (vol <= 0.01) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!window._glassAudioCtx) window._glassAudioCtx = new AudioCtx();
+        const ctx = window._glassAudioCtx;
+        if (ctx.state === 'suspended') ctx.resume().catch(function() {});
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const now = ctx.currentTime;
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.055);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(Math.min(0.14, vol * 0.14), now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.075);
+      } catch (e) {}
+    }
+
+    function syncLiquidGlassTabs(tab) {
+      positionMobileDockThumb(tab);
+      requestAnimationFrame(function() { positionMobileDockThumb(tab); });
     }
 
     function openAiSettingsInProfile() {
@@ -3715,6 +3761,7 @@
       window.addEventListener('pointerup', handlePointerEnd);
       window.addEventListener('pointercancel', handlePointerEnd);
       window.addEventListener('resize', function() {
+        positionMobileDockThumb(currentTab);
         if (currentTab === 'board') {
           resizeBoardCanvas();
           redrawBoardCanvas(null);
