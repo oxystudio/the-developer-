@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>The Everything</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./logo.png?v=2" />
-  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <title>the developer</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./logo.png?v=3" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=3" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="The Everything" />
+  <meta name="apple-mobile-web-app-title" content="the developer" />
   <meta name="theme-color" content="#0A0A0C" />
-  <meta property="og:image" content="./logo.png?v=2" />
+  <meta property="og:image" content="./logo.png?v=3" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -154,8 +154,7 @@
     }
 
     .mobile-dock {
-      position: relative;
-      background-color: rgba(20, 20, 23, 0.68);
+      background-color: rgba(20, 20, 23, 0.65);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
       padding: 5px;
@@ -163,40 +162,14 @@
       align-items: center;
       gap: 2px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(16px);
     }
 
     html.light .mobile-dock {
-      background-color: rgba(255, 255, 255, 0.76);
-    }
-
-    .mobile-dock-thumb {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      height: calc(100% - 10px);
-      width: 50px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      will-change: transform, width;
-      transition: transform 0.32s cubic-bezier(0.22, 1.25, 0.36, 1), width 0.32s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.2s ease;
-    }
-
-    html.light .mobile-dock-thumb {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(229, 229, 234, 0.85));
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px rgba(0, 0, 0, 0.12);
+      background-color: rgba(255, 255, 255, 0.72);
     }
 
     .mobile-dock-btn {
-      position: relative;
-      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -211,12 +184,11 @@
       min-width: 50px;
       background: transparent;
       border: none;
-      transition: color 0.18s ease, transform 0.14s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
-    .mobile-dock-btn:active { transform: scale(0.95); }
     .mobile-dock-btn.active {
+      background-color: var(--pill-active);
       color: var(--text);
-      font-weight: 600;
     }
 
     .main-shell {
@@ -575,9 +547,9 @@
   <aside class="desktop-sidebar">
     <div class="flex items-center justify-between px-2 mb-6">
       <div class="flex items-center gap-2.5">
-        <div id="sideAvatar" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background:var(--accent);color:var(--accent-fg);">E</div>
+        <div id="sideAvatar" class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background:var(--accent);color:var(--accent-fg);">D</div>
         <div>
-          <div class="font-semibold text-sm leading-tight">The Everything</div>
+          <div class="font-semibold text-sm leading-tight">the developer</div>
           <div class="text-[11px] flex items-center gap-1.5" style="color:var(--muted);">
             <span id="sideSyncDot" class="w-1.5 h-1.5 rounded-full inline-block" style="background:var(--warn);"></span>
             <span id="sideSyncLabel">Local</span>
@@ -590,27 +562,27 @@
     </div>
 
     <nav class="flex flex-col gap-1 flex-1">
-      <button class="nav-item active" data-tab="home" onclick="playGlassTapSound();switchTab('home')">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span data-i18n="navHome">Главная</span>
       </button>
-      <button class="nav-item" data-tab="files" onclick="playGlassTapSound();switchTab('files')">
+      <button class="nav-item" data-tab="files" onclick="switchTab('files')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
         <span data-i18n="navFiles">Файлы</span>
       </button>
-      <button class="nav-item" data-tab="notes" onclick="playGlassTapSound();switchTab('notes')">
+      <button class="nav-item" data-tab="notes" onclick="switchTab('notes')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
         <span data-i18n="navNotes">Заметки</span>
       </button>
-      <button class="nav-item" data-tab="board" onclick="playGlassTapSound();switchTab('board')">
+      <button class="nav-item" data-tab="board" onclick="switchTab('board')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/></svg>
         <span data-i18n="navBoard">Доска</span>
       </button>
-      <button class="nav-item" data-tab="ai" onclick="playGlassTapSound();switchTab('ai')">
+      <button class="nav-item" data-tab="ai" onclick="switchTab('ai')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
         <span data-i18n="navAi">ИИ</span>
       </button>
-      <button class="nav-item" data-tab="profile" onclick="playGlassTapSound();switchTab('profile')">
+      <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         <span data-i18n="navProfile">Профиль</span>
       </button>
@@ -658,11 +630,11 @@
         <span class="font-mono text-xs px-2 py-0.5 rounded-md" style="background:var(--surface);border:1px solid var(--border);">⌘K</span>
       </button>
 
-      <!-- The Everything AI Hero Card -->
+      <!-- the developer AI Hero Card -->
       <div class="surface p-5 md:p-6" data-glass>
         <div class="flex items-start justify-between gap-4">
           <div class="max-w-xl">
-            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">THE EVERYTHING AI • LIQUID GLASS</div>
+            <div class="text-[11px] font-mono uppercase tracking-wider mb-1" style="color:var(--muted);">THE DEVELOPER AI • LIQUID GLASS</div>
             <h2 class="text-lg md:text-xl font-semibold tracking-tight" data-i18n="aiHeroTitle">Умный ИИ с мгновенным стримингом</h2>
             <p class="text-sm mt-1.5 leading-relaxed" style="color:var(--muted);" data-i18n="aiHeroSub">Поддерживаются Z.ai (GLM-4.5-Flash с быстрым режимом), GitHub Models, Kilo Gateway, Cerebras, Mistral, Cohere, Gemini, OpenRouter и Groq.</p>
             <div class="flex flex-wrap items-center gap-2 mt-4">
@@ -798,7 +770,7 @@
         <div id="wsAiPane" class="hidden surface flex flex-col overflow-hidden preview-pane-box">
           <div class="px-3.5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
-              <div id="wsAiTitle" class="text-xs font-semibold truncate">The Everything AI • index.html</div>
+              <div id="wsAiTitle" class="text-xs font-semibold truncate">the developer AI • index.html</div>
               <div class="text-[11px] truncate" style="color:var(--muted);" data-i18n="fileAiSub">Понимает контекст: общается или правит файл по запросу</div>
             </div>
             <div class="flex items-center gap-1.5">
@@ -900,7 +872,7 @@
     <section id="tab-ai" class="tab-section hidden space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight" data-glass="text">The Everything AI</h1>
+          <h1 class="text-2xl font-bold tracking-tight" data-glass="text">the developer AI</h1>
           <div class="text-xs flex items-center gap-1.5 mt-0.5" style="color:var(--muted);">
             <span class="w-2 h-2 rounded-full inline-block" style="background:var(--ok);"></span>
             <span id="aiStatusText">Z.ai (GLM) • glm-4.5-flash</span>
@@ -928,7 +900,7 @@
           <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color:var(--border);">
             <div class="min-w-0">
               <div id="activeAiChatTitle" class="font-semibold text-sm truncate">Общий чат</div>
-              <div id="activeAiChatSub" class="text-[11px] truncate" style="color:var(--muted);">The Everything AI</div>
+              <div id="activeAiChatSub" class="text-[11px] truncate" style="color:var(--muted);">the developer AI</div>
             </div>
             <button onclick="clearActiveAiChat()" class="btn-secondary px-2.5 py-1 text-xs" data-i18n="clearBtn">Очистить</button>
           </div>
@@ -1074,8 +1046,7 @@
 
   <!-- Mobile Floating Liquid Glass Bottom Bar (6 Tabs) -->
   <div class="mobile-dock-wrap">
-  <nav class="mobile-dock" aria-label="Bottom Navigation">
-    <div id="mobileDockThumb" class="mobile-dock-thumb" aria-hidden="true"></div>
+  <nav class="mobile-dock" data-glass="tabs" aria-label="Bottom Navigation">
     <button class="mobile-dock-btn active" data-tab="home" onclick="switchTab('home')">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       <span data-i18n="navHome">Главная</span>
@@ -1337,7 +1308,7 @@
         '<head>',
         '  <meta charset="UTF-8" />',
         '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
-        '  <title>The Everything Preview</title>',
+        '  <title>the developer Preview</title>',
         '  <style>',
         '    *{box-sizing:border-box;margin:0;padding:0}',
         '    body{min-height:100vh;background:#0A0A0C;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}',
@@ -1350,7 +1321,7 @@
         '</head>',
         '<body>',
         '  <div class="card">',
-        '    <div class="tag">THE EVERYTHING • LIVE PREVIEW</div>',
+        '    <div class="tag">THE DEVELOPER • LIVE PREVIEW</div>',
         '    <h1>Готово к работе</h1>',
         '    <p>Перейдите на вкладку «ИИ-чат» — можете просто пообщаться или попросить изменить эту страницу, и код обновится автоматически.</p>',
         '    <button onclick="this.textContent=\'Работает!\'">Проверить кнопку</button>',
@@ -1375,7 +1346,7 @@
           { id: 't-1', text: 'Проверить Z.ai (GLM-4.5-Flash) в Профиле', done: false }
         ],
         events: [
-          { id: 'e-1', title: 'Обновление The Everything', date: new Date().toISOString().slice(0, 10) }
+          { id: 'e-1', title: 'Обновление the developer', date: new Date().toISOString().slice(0, 10) }
         ],
         boards: [
           {
@@ -1564,7 +1535,6 @@
         if (dict[k]) el.textContent = dict[k];
       });
       if ($('sideLangBtn')) $('sideLangBtn').textContent = state.lang.toUpperCase();
-      requestAnimationFrame(function() { positionMobileDockThumb(currentTab); });
       if ($('langToggleBtn')) $('langToggleBtn').textContent = state.lang === 'ru' ? 'Русский' : 'English';
       updateGreeting();
     }
@@ -1588,7 +1558,7 @@
     function updateUserIdentityUI() {
       const nick = getEffectiveNickname();
       const letter = nick ? nick.charAt(0).toUpperCase() : (currentUser ? 'U' : 'G');
-      if ($('sideAvatar')) $('sideAvatar').textContent = nick ? letter : 'E';
+      if ($('sideAvatar')) $('sideAvatar').textContent = nick ? letter : 'D';
       if ($('profileAvatar')) $('profileAvatar').textContent = letter;
       if ($('profileName')) {
         $('profileName').textContent = nick || (state.lang === 'ru' ? 'Гостевой режим' : 'Guest mode');
@@ -1706,11 +1676,8 @@
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('[data-tab]').forEach(function(btn) {
-        const isAct = btn.getAttribute('data-tab') === tab;
-        btn.classList.toggle('active', isAct);
-        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
       });
-      syncLiquidGlassTabs(tab);
 
       if (tab === 'home') renderHome();
       if (tab === 'files') renderFilesList();
@@ -1719,52 +1686,6 @@
       if (tab === 'ai') renderAiTab();
       if (tab === 'profile') renderProfile();
       animateTabEntrance(target);
-    }
-
-    function positionMobileDockThumb(tab) {
-      const dock = document.querySelector('.mobile-dock');
-      const thumb = $('mobileDockThumb');
-      if (!dock || !thumb) return;
-      const btn = dock.querySelector('.mobile-dock-btn[data-tab="' + tab + '"]');
-      if (!btn || btn.offsetWidth === 0) {
-        thumb.style.opacity = '0';
-        return;
-      }
-      const left = btn.offsetLeft;
-      const width = btn.offsetWidth;
-      thumb.style.width = width + 'px';
-      thumb.style.transform = 'translate3d(' + (left - 5) + 'px, 0, 0)';
-      thumb.style.opacity = '1';
-    }
-
-    function playGlassTapSound() {
-      const vol = typeof state.glassSound === 'number' ? state.glassSound : 0.6;
-      if (vol <= 0.01) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!window._glassAudioCtx) window._glassAudioCtx = new AudioCtx();
-        const ctx = window._glassAudioCtx;
-        if (ctx.state === 'suspended') ctx.resume().catch(function() {});
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        const now = ctx.currentTime;
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.055);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(Math.min(0.14, vol * 0.14), now + 0.008);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.07);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.075);
-      } catch (e) {}
-    }
-
-    function syncLiquidGlassTabs(tab) {
-      positionMobileDockThumb(tab);
-      requestAnimationFrame(function() { positionMobileDockThumb(tab); });
     }
 
     function openAiSettingsInProfile() {
@@ -1999,7 +1920,7 @@
       $('wsFileExt').textContent = (f.ext || 'file').toUpperCase();
       $('wsBrowserUrl').textContent = 'https://oxystudio.github.io/' + f.name;
       $('wsCodeLangLabel').textContent = (f.ext || 'txt').toUpperCase();
-      $('wsAiTitle').textContent = 'The Everything AI • ' + f.name;
+      $('wsAiTitle').textContent = 'the developer AI • ' + f.name;
       $('wsCodeTextarea').value = f.content || '';
       syncModelSelectors();
       setWsMode('preview');
@@ -2224,7 +2145,7 @@
       if (apiKey) headers['Authorization'] = 'Bearer ' + apiKey;
       if (provKey === 'openrouter') {
         headers['HTTP-Referer'] = window.location.origin || 'https://oxystudio.github.io';
-        headers['X-Title'] = 'The Everything';
+        headers['X-Title'] = 'the developer';
       }
 
       const useStream = opts.stream !== false;
@@ -2692,7 +2613,7 @@
 
       const prevCode = f.content || '';
       const sysPrompt = [
-        'You are The Everything AI, a smart, concise senior frontend developer and helpful assistant working alongside the user on the file "' + f.name + '" (.' + f.ext + ').',
+        'You are the developer AI, a smart, concise senior frontend developer and helpful assistant working alongside the user on the file "' + f.name + '" (.' + f.ext + ').',
         '',
         'CRITICAL RULES — SEPARATE CHAT FROM FILE EDITS:',
         '1. If the user is greeting you ("Привет", "Хей", "Hi"), chatting, asking a question, or asking for an explanation/advice — reply normally in concise plain text in the user\'s language. Do NOT modify the file and do NOT output <<<FILE_UPDATE>>>.',
@@ -2863,7 +2784,7 @@
         const c = state.generalChats.find(function(x) { return x.id === activeAiChat.id; }) || state.generalChats[0];
         if (!c) return;
         $('activeAiChatTitle').textContent = c.title;
-        $('activeAiChatSub').textContent = 'The Everything AI';
+        $('activeAiChatSub').textContent = 'the developer AI';
         box.innerHTML = c.messages.length
           ? c.messages.map(function(m, idx) { return renderAiBubbleHtml(m, c.id, idx); }).join('')
           : '<div class="text-xs text-center py-8" style="color:var(--muted);">Задайте любой вопрос ИИ</div>';
@@ -2947,7 +2868,7 @@
       let lastRender = 0;
       try {
         const res = await callRealAIStream(
-          [{ role: 'system', content: 'You are The Everything AI, a concise, smart, helpful assistant.' }].concat(history).concat([{ role: 'user', content: text }]),
+          [{ role: 'system', content: 'You are the developer AI, a concise, smart, helpful assistant.' }].concat(history).concat([{ role: 'user', content: text }]),
           {
             signal: controller.signal,
             onStatus: function(patch) {
@@ -3761,7 +3682,6 @@
       window.addEventListener('pointerup', handlePointerEnd);
       window.addEventListener('pointercancel', handlePointerEnd);
       window.addEventListener('resize', function() {
-        positionMobileDockThumb(currentTab);
         if (currentTab === 'board') {
           resizeBoardCanvas();
           redrawBoardCanvas(null);
