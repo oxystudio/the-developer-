@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The Everything</title>
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./logo.png" />
-  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./logo.png?v=2" />
+  <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="The Everything" />
   <meta name="theme-color" content="#0A0A0C" />
-  <meta property="og:image" content="./logo.png" />
+  <meta property="og:image" content="./logo.png?v=2" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -189,6 +189,7 @@
     .mobile-dock-btn.active {
       background-color: var(--pill-active);
       color: var(--text);
+      transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .main-shell {
@@ -255,6 +256,15 @@
       flex-direction: column;
     }
 
+    /* Fullscreen Board: hide sidebar & mobile dock so toolbar buttons are never covered */
+    body.board-fs-active aside.desktop-sidebar,
+    body.board-fs-active .mobile-dock-wrap {
+      display: none !important;
+    }
+    body.board-fs-active main.main-shell {
+      z-index: 250 !important;
+    }
+
     /* Interactive HTML5 Canvas Board (Multi-Board + 2-Finger Pan & Pinch Zoom) */
     .board-stage {
       position: relative;
@@ -265,9 +275,13 @@
       border-radius: 16px;
       border: 1px solid var(--border);
       touch-action: none;
+      -webkit-touch-callout: none;
       -webkit-user-select: none;
       user-select: none;
       cursor: grab;
+    }
+    .board-stage.is-drawing .board-card {
+      pointer-events: none !important;
     }
     .board-stage.is-panning { cursor: grabbing; }
     .board-stage.is-drawing { cursor: crosshair; }
@@ -1663,8 +1677,11 @@
       if (target) target.classList.remove('hidden');
 
       document.querySelectorAll('[data-tab]').forEach(function(btn) {
-        btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        const isAct = btn.getAttribute('data-tab') === tab;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
       });
+      syncLiquidGlassTabs(tab);
 
       if (tab === 'home') renderHome();
       if (tab === 'files') renderFilesList();
@@ -1673,6 +1690,35 @@
       if (tab === 'ai') renderAiTab();
       if (tab === 'profile') renderProfile();
       animateTabEntrance(target);
+    }
+
+    let syncingGlassTabs = false;
+    function syncLiquidGlassTabs(tab) {
+      if (syncingGlassTabs) return;
+      syncingGlassTabs = true;
+      try {
+        document.querySelectorAll('[data-glass="tabs"]').forEach(function(nav) {
+          const activeBtn = nav.querySelector('[data-tab="' + tab + '"]');
+          if (!activeBtn) return;
+          // If LiquidGlass tracks active element via aria-pressed or tabindex or class, keep it aligned
+          nav.querySelectorAll('button, [role="tab"], a').forEach(function(el) {
+            const match = el === activeBtn || (el.getAttribute && el.getAttribute('data-tab') === tab);
+            if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', match ? 'true' : 'false');
+          });
+          if (typeof nav.dispatchEvent === 'function') {
+            try { nav.dispatchEvent(new CustomEvent('glass:tab-change', { detail: { tab: tab, button: activeBtn }, bubbles: false })); } catch (e) {}
+          }
+        });
+        if (typeof LiquidGlass !== 'undefined' && LiquidGlass) {
+          ['update', 'refresh', 'sync', 'layout'].forEach(function(fnName) {
+            if (typeof LiquidGlass[fnName] === 'function') {
+              try { LiquidGlass[fnName](); } catch (e) {}
+            }
+          });
+        }
+      } finally {
+        setTimeout(function() { syncingGlassTabs = false; }, 30);
+      }
     }
 
     function openAiSettingsInProfile() {
@@ -3244,6 +3290,7 @@
       boardFullscreen = !boardFullscreen;
       const c = $('boardContainer');
       const stage = $('boardStage');
+      document.body.classList.toggle('board-fs-active', boardFullscreen);
       if (boardFullscreen) {
         c.classList.add('fullscreen-overlay', 'p-3');
         stage.style.height = 'calc(100vh - 122px)';
@@ -3448,7 +3495,28 @@
       const stage = $('boardStage');
       if (!stage) return;
 
-      // Prevent Safari native page pinch-zoom on the board
+      let pinchCooldownUntil = 0;
+
+      // Prevent iPadOS Safari text-selection callout ("Скопировать/Найти") with Apple Pencil
+      // and stop native Safari pinch-zoom from fighting our 2-finger gesture
+      stage.addEventListener('contextmenu', function(ev) { ev.preventDefault(); });
+      stage.addEventListener('selectstart', function(ev) {
+        if (ev.target.tagName !== 'INPUT' && ev.target.tagName !== 'TEXTAREA') {
+          ev.preventDefault();
+        }
+      });
+      stage.addEventListener('touchstart', function(ev) {
+        const isField = ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON';
+        if (ev.touches.length >= 2 || !isField || boardTool !== 'select') {
+          ev.preventDefault();
+        }
+      }, { passive: false });
+      stage.addEventListener('touchmove', function(ev) {
+        const isField = ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON';
+        if (ev.touches.length >= 2 || !isField || boardTool !== 'select') {
+          ev.preventDefault();
+        }
+      }, { passive: false });
       stage.addEventListener('gesturestart', function(ev) { ev.preventDefault(); }, { passive: false });
       stage.addEventListener('gesturechange', function(ev) { ev.preventDefault(); }, { passive: false });
 
@@ -3525,7 +3593,7 @@
         // Two-finger pan (left/right/up/down) + pinch-to-zoom simultaneously
         if (activeBoardPointers.size >= 2) {
           const m = getTwoFingerMetrics();
-          if (m && pinchPrevMid && pinchPrevDist > 0) {
+          if (m && pinchPrevMid && pinchPrevDist >= 12 && m.dist >= 12) {
             const rect = stage.getBoundingClientRect();
             const prevLocalX = pinchPrevMid.x - rect.left;
             const prevLocalY = pinchPrevMid.y - rect.top;
@@ -3535,7 +3603,9 @@
             const worldX = (prevLocalX - boardPanX) / boardZoom;
             const worldY = (prevLocalY - boardPanY) / boardZoom;
 
-            const ratio = m.dist / pinchPrevDist;
+            // Clamp per-frame ratio so glitchy iPad touch jumps never fling the scene
+            const rawRatio = m.dist / pinchPrevDist;
+            const ratio = Math.min(1.15, Math.max(0.85, rawRatio));
             const nextZoom = Math.min(4.0, Math.max(0.10, boardZoom * ratio));
 
             boardZoom = nextZoom;
@@ -3548,9 +3618,14 @@
             pinchPrevDist = m.dist;
             pinchPrevMid = m.mid;
             applyBoardTransform();
+          } else if (m) {
+            pinchPrevDist = m.dist;
+            pinchPrevMid = m.mid;
           }
           return;
         }
+
+        if (Date.now() < pinchCooldownUntil) return;
 
         // Single-finger canvas pan in Select mode
         if (isPanningCanvas) {
@@ -3601,6 +3676,10 @@
         if (wasTwoFingers && activeBoardPointers.size < 2) {
           pinchPrevDist = 0;
           pinchPrevMid = null;
+          pinchCooldownUntil = Date.now() + 200;
+          isPanningCanvas = false;
+          panVelX = 0;
+          panVelY = 0;
           stage.classList.remove('is-panning');
           saveBoardViewport();
           persist();
